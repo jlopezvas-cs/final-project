@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+    <head>
+      {% if title %}
+      <title>{{ title }} - Habit Tracker</title>
+      {% else %}
+      <title>Welcome to Habit Tracker</title>
+      {% endif %}
+    </head>
+    <body>
+        <div>
+            Habit Tracker:
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('login') }}">Login</a>
+        </div>
+        <hr>
+        <hr>
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        <ul>
+            {% for message in messages %}
+            <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %} <!-- this is where the content from other templates will be inserted -->
+    </body>
+</html>
+
