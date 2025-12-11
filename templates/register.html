@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Create an Account</h1>
+<form method="POST">
+  {{ form.hidden_tag() }}
+  <label>{{ form.username.label }}</label>
+  {{ form.username }}
+  <label>{{ form.email.label }}</label>
+  {{ form.email }}
+  <label>{{ form.password.label }}</label>
+  {{ form.password }}
+  {{ form.submit }}
+</form>
+{% endblock %}

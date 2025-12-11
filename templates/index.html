@@ -1,8 +1,105 @@
 {% extends "base.html" %}
-
 {% block content %}
-    <h1>Hi, {{ user.username }}!</h1>
+<h2 style="margin-bottom: 1rem;">Habit Community Feed</h2>
+<!-- Floating habit reminder bubble (only appears if the user hasn't logged today) -->
+{% if show_reminder %}
+<div class="habit-reminder-bubble" onclick="goToAddPost()">
+    💧 Did you log your {{ reminder_habit.lower() }} today?
+</div>
+{% endif %}
+<!-- Main feed container -->
+<div class="feed-container">
     {% for post in posts %}
-    <div><p>{{ post.author.username }} says: <b>{{ post.body }}</b></p></div>
+    <article class="post-card">
+        <!-- POST HEADER: shows username and the habit the post belongs to -->
+        <header class="post-header">
+            <!-- Link to the author's profile -->
+            <a href="{{ url_for('profile', username=post.author.username) }}" class="post-user">
+                {{ post.author.username }}
+            </a>
+            <!-- Only show the habit name if one is attached -->
+            {% if post.habit %}
+                <span class="post-habit">· {{ post.habit.name }}</span>
+            {% endif %}
+        </header>
+        <!-- Main post text -->
+        <p class="post-body">{{ post.body }}</p>
+        <!-- Action bar: likes, shares, reposts, comments -->
+        <footer class="post-actions">
+            <!-- Like button -->
+            <form method="POST" action="{{ url_for('like', post_id=post.id) }}">
+                <button class="secondary" type="submit">
+                    👍 {{ post.like_count() }}
+                </button>
+            </form>
+            <!-- Share counter -->
+            <form method="POST" action="{{ url_for('share_post', post_id=post.id) }}">
+                <button class="secondary" type="submit">
+                    🔁 {{ post.share_count or 0 }}
+                </button>
+            </form>
+            <!-- Repost counter -->
+            <form method="POST" action="{{ url_for('repost_post', post_id=post.id) }}">
+                <button class="secondary" type="submit">
+                    🔃 {{ post.repost_count or 0 }}
+                </button>
+            </form>
+            <!-- Clicking this toggles the comment section -->
+            <span class="comment-count"
+                data-postid="{{ post.id }}"
+                onclick="toggleComments(this.dataset.postid)"
+                style="cursor: pointer;">
+                💬 {{ post.comments.count() }}
+            </span>
+        </footer>
+        <!-- The comment section is hidden until toggled -->
+        <div id="comments-{{ post.id }}" class="comment-thread hidden">
+            <h4>Comments</h4>
+            <!-- Loop through ONLY top-level comments (parent_id = None) -->
+            {% for comment in post.comments.filter_by(parent_id=None).order_by('timestamp').all() %}
+            <div class="comment-block">
+                <!-- Username + text -->
+                <p><strong>{{ comment.user.username }}</strong>: {{ comment.body }}</p>
+                <!-- Reply form for this comment -->
+                <form method="POST"
+                      action="{{ url_for('add_comment', post_id=post.id) }}"
+                      class="reply-form">
+                    {{ comment_form.hidden_tag() }}
+                    <input type="hidden" name="parent_id" value="{{ comment.id }}">
+                    <input type="text" name="body" placeholder="Reply…" required>
+                    <button type="submit" class="secondary">Reply</button>
+                </form>
+                <!-- Replies for this comment -->
+                {% for reply in comment.replies.order_by('timestamp').all() %}
+                <div class="reply-block">
+                    <p><strong>{{ reply.user.username }}</strong>: {{ reply.body }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% endfor %}
+            <!-- New top-level comment form -->
+            <form method="POST"
+                  action="{{ url_for('add_comment', post_id=post.id) }}"
+                  class="comment-form">
+                {{ comment_form.hidden_tag() }}
+                <input type="hidden" name="parent_id" value="">
+                <input type="text" name="body" placeholder="Add a comment…" required>
+                <button type="submit" class="contrast">Comment</button>
+            </form>
+        </div>
+    </article>
     {% endfor %}
+</div>
+<script>
+// Toggles visibility of comment sections
+function toggleComments(id) {
+    const thread = document.getElementById("comments-" + id);
+    // Simple class swap between hidden and visible
+    thread.classList.toggle("hidden");
+}
+// When user clicks the reminder bubble, take them to Add Post page
+function goToAddPost() {
+    window.location = "{{ url_for('add_post') }}";
+}
+</script>
 {% endblock %}

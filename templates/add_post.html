@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add Habit Post</h2>
+<!-- The form sends POST data back to the same route -->
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <!-- Main text content of the habit post -->
+    <label for="body">Post</label>
+    {{ form.body(class="textarea") }}
+    <!-- Dropdown to choose which habit this post belongs to -->
+    <label for="habit">Habit</label>
+    {{ form.habit(class="select") }}
+    <!-- Submit button -->
+    {{ form.submit(class="contrast") }}
+</form>
+{% endblock %}

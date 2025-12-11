@@ -1,0 +1,199 @@
+:root {
+    --card-bg: var(--surface);
+    --border-color: rgba(0, 0, 0, 0.12);
+    --soft-border: rgba(0, 0, 0, 0.08);
+    --comment-border: rgba(0, 0, 0, 0.18);
+    --radius: 10px;
+}
+
+/* Center feed on large screens */
+.feed-container {
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 0.5rem;
+}
+
+.post-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 1.25rem;
+    margin-bottom: 1.4rem;
+    border-radius: var(--radius);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    transition: box-shadow 0.2s ease;
+}
+
+.post-card:hover {
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+/* Header (username + habit) */
+.post-header {
+    display: flex;
+    align-items: center;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+}
+
+.post-user {
+    font-weight: bold;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.post-user:hover {
+    text-decoration: underline;
+}
+
+.post-habit {
+    margin-left: 0.4rem;
+    color: gray;
+    font-size: 0.85rem;
+}
+
+.post-body {
+    margin: 0.6rem 0 0.8rem;
+    font-size: 1.05rem;
+}
+
+.post-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+}
+
+.post-actions button {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.9rem;
+    border-radius: var(--radius);
+}
+
+.comment-count {
+    margin-left: auto;
+    font-size: 0.9rem;
+    color: gray;
+    cursor: pointer;
+}
+
+.comment-block {
+    margin-bottom: 1rem;
+    padding: 0.5rem 0 0.5rem 0.8rem;
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    border-left: 2px solid var(--comment-border);
+}
+
+.reply-block {
+    margin-left: 1.3rem;
+    padding-left: 0.7rem;
+    margin-top: 0.4rem;
+    background: rgba(0, 0, 0, 0.015);
+    border-left: 2px solid var(--soft-border);
+    border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+/* Comment + reply input styling */
+.comment-form input,
+.reply-form input {
+    width: 100%;
+    border-radius: var(--radius);
+}
+
+.comment-form button,
+.reply-form button {
+    margin-top: 0.3rem;
+}
+
+/* Hidden thread class used by JS */
+.hidden {
+    display: none;
+}
+
+.profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 0;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.profile-info h2 {
+    margin: 0 0 0.3rem 0;
+    font-size: 1.8rem;
+}
+
+.profile-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+}
+
+.profile-stats a {
+    text-decoration: none;
+    color: var(--text);
+}
+
+.profile-stats a:hover {
+    text-decoration: underline;
+}
+
+.profile-info a[role="button"] {
+    margin-top: 0.3rem;
+    border-radius: var(--radius);
+}
+
+.profile-post-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 1rem;
+}
+
+.profile-post-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+.profile-post-text {
+    padding: 0.7rem;
+}
+
+.follow-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+}
+
+.follow-list-item button {
+    border-radius: var(--radius);
+}
+
+.habit-reminder-bubble {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    padding: 0.9rem 1.2rem;
+    background: var(--primary);
+    color: white;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    cursor: pointer;
+    z-index: 9999;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.habit-reminder-bubble:hover {
+    transform: scale(1.04);
+}
+
+.habit-reminder-hidden {
+    opacity: 0;
+    pointer-events: none;
+}

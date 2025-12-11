@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Followers of {{ user.username }}</h2>
+<ul>
+    {% for follower in followers %}
+    <li style="margin-bottom: 0.5rem;">
+        <!-- Clickable username that takes you to their profile page -->
+        <strong>
+            <a href="{{ url_for('profile', username=follower.username) }}">
+                {{ follower.username }}
+            </a>
+        </strong>
+        <!-- Show follow/unfollow button only if this is not the current user -->
+        {% if follower.id != current_user.id %}
+        <!-- POST form toggles follow or unfollow based on current relationship -->
+        <form method="POST"
+              action="{{ url_for('follow' if not current_user.is_following(follower)
+                                          else 'unfollow',
+                                 username=follower.username) }}"
+              style="display:inline;">
+            <!-- Button label changes depending on whether current user follows them -->
+            <button class="secondary">
+                {% if current_user.is_following(follower) %}
+                    Unfollow
+                {% else %}
+                    Follow
+                {% endif %}
+            </button>
+        </form>
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

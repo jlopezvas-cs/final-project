@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Edit Profile</h2>
+<!-- Form for selecting up to 3 habits -->
+<form method="POST" id="habitForm">
+    {{ form.hidden_tag() }}
+    <fieldset>
+        <legend>{{ form.habits.label.text }}</legend>
+        <!-- Loop through the habit checkbox options -->
+        {% for subfield in form.habits %}
+            <label>
+                {{ subfield() }} {{ subfield.label.text }}
+            </label><br>
+        {% endfor %}
+    </fieldset>
+    <!-- Save button -->
+    {{ form.submit(class="primary") }}
+</form>
+<script>
+  // Client side check to warn the user if they selected more than 3 habits
+  const habitForm = document.getElementById("habitForm");
+  habitForm.addEventListener("submit", function (e) {
+    // Collect all checked habit boxes
+    const checkboxes = habitForm.querySelectorAll("input[type='checkbox']:checked");
+    // If more than 3 habits selected, show confirmation popup
+    if (checkboxes.length > 3) {
+      const confirmMore = confirm("You selected more than 3 habits. Are you sure?");
+      // If user cancels, prevent form submission
+      if (!confirmMore) {
+        e.preventDefault();
+      }
+    }
+  });
+</script>
+{% endblock %}

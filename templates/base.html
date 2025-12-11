@@ -1,30 +1,66 @@
 <!doctype html>
-<html>
-    <head>
-      {% if title %}
-      <title>{{ title }} - Habit Tracker</title>
-      {% else %}
-      <title>Welcome to Habit Tracker</title>
-      {% endif %}
-    </head>
-    <body>
-        <div>
-            Habit Tracker:
-            <a href="{{ url_for('index') }}">Home</a>
-            <a href="{{ url_for('login') }}">Login</a>
-        </div>
-        <hr>
-        <hr>
-        {% with messages = get_flashed_messages() %}
-        {% if messages %}
-        <ul>
-            {% for message in messages %}
-            <li>{{ message }}</li>
-            {% endfor %}
-        </ul>
+<html data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <title>{{ title or "Habit Tracker" }}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+    <!-- Custom site styling -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<!-- Main navigation bar -->
+<nav class="container-fluid">
+    <ul>
+        <li><strong>Habit Tracker</strong></li>
+        <!-- Only show these links when logged in -->
+        {% if current_user.is_authenticated %}
+            <li><a href="{{ url_for('index') }}">Home</a></li>
+            <li><a href="{{ url_for('add_post') }}">Add Post</a></li>
+            <li><a href="{{ url_for('profile', username=current_user.username) }}">Profile</a></li>
         {% endif %}
-        {% endwith %}
-        {% block content %}{% endblock %} <!-- this is where the content from other templates will be inserted -->
-    </body>
-</html>
+    </ul>
+    <!-- Right side of navigation -->
+    <ul>
+        <!-- Light/Dark mode switch -->
+        <li><button id="themeToggle" class="contrast">🌓</button></li>
 
+        {% if current_user.is_authenticated %}
+            <li>Hi, <b>{{ current_user.username }}</b></li>
+
+            <!-- Logout button -->
+            <li><a href="{{ url_for('logout') }}" role="button">Logout</a></li>
+        {% else %}
+            <!-- Show login/register links when NOT logged in -->
+            <li><a href="{{ url_for('login') }}" role="button">Login</a></li>
+            <li><a href="{{ url_for('register') }}" role="button">Register</a></li>
+        {% endif %}
+    </ul>
+</nav>
+<main class="container">
+    <!-- Show flashed messages (success, errors, alerts) -->
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <article class="contrast">
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </article>
+    {% endif %}
+    {% endwith %}
+    <!-- Page-specific content goes here -->
+    {% block content %}{% endblock %}
+</main>
+<script>
+    // Load saved theme from localStorage
+    const saved = localStorage.getItem("theme") || "light";
+    document.documentElement.setAttribute("data-theme", saved);
+    // Toggle light/dark mode and save preference
+    document.getElementById("themeToggle").onclick = () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        const next = current === "light" ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("theme", next);
+    };
+</script>
+</body>
+</html>

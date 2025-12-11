@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Profile Header Section -->
+<article class="profile-header">
+    <div class="profile-info">
+        <h2>{{ user_profile.username }}</h2>
+        <!-- User statistics section -->
+        <div class="profile-stats">
+            <a href="{{ url_for('followers_page', username=user_profile.username) }}">
+                <strong>{{ user_profile.follower_count() }}</strong> Followers
+            </a>
+            <a href="{{ url_for('following_page', username=user_profile.username) }}">
+                <strong>{{ user_profile.following_count() }}</strong> Following
+            </a>
+            <!-- Total likes across all their posts -->
+            <span>
+                <strong>{{ user_profile.liked_posts.count() }}</strong> Likes
+            </span>
+        </div>
+        <!-- Show Edit Profile button if user is viewing their own page -->
+        {% if is_own %}
+            <a href="{{ url_for('edit_profile') }}" role="button" class="contrast">
+                Edit Profile
+            </a>
+        {% else %}
+        <!-- Follow / Unfollow Button for other users -->
+        <form method="POST"
+              action="{{ url_for('follow' if not current_user.is_following(user_profile)
+                                         else 'unfollow',
+                                 username=user_profile.username) }}">
+            <!-- Button text changes based on current relationship -->
+            <button class="contrast">
+                {% if current_user.is_following(user_profile) %}
+                    Unfollow
+                {% else %}
+                    Follow
+                {% endif %}
+            </button>
+        </form>
+        {% endif %}
+    </div>
+</article>
+<hr>
+<!-- List habits the user is tracking -->
+{% if user_profile.user_habits.all() %}
+<h3>Tracking Habits</h3>
+<ul>
+    {% for uh in user_profile.user_habits %}
+    <li>{{ uh.habit.name }}</li>
+    {% endfor %}
+</ul>
+{% endif %}
+<hr>
+<!-- User's posts section -->
+<h3>Posts</h3>
+<div class="profile-post-grid">
+    {% for post in posts %}
+    <article class="profile-post-card">
+        <p class="profile-post-text">{{ post.body }}</p>
+    </article>
+    {% endfor %}
+</div>
+{% endblock %}
